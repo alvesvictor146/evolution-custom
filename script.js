@@ -530,6 +530,162 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    /* ═══════════════════════════════════
+       ALBUMS CONTROLLER (Certificados, Troféus, Treinamentos)
+       ═══════════════════════════════════ */
+    const albumModal   = document.getElementById('albumModal');
+    const albumBackdrop= document.getElementById('albumBackdrop');
+    const albumClose   = document.getElementById('albumClose');
+    const albumTag     = document.getElementById('albumModalTag');
+    const albumTitle   = document.getElementById('albumModalTitle');
+    const albumDesc    = document.getElementById('albumModalDesc');
+    const albumGallery = document.getElementById('albumModalGallery');
+
+    const albumData = {
+        'certificados': {
+            tag: 'Homologações & Marcas Oficiais',
+            title: 'Certificados & Credenciamentos',
+            desc: 'Estúdio oficial homologado com certificações internacionais e metodologias das fabricantes líderes mundiais em películas e PPF.',
+            items: [
+                {
+                    src: 'estrutura (2).jpeg',
+                    title: 'Centro Credenciado CARPRO & FilmStar',
+                    caption: 'Homologação oficial para aplicação do CARPRO Immortal Instant Self-Healing PPF e películas térmicas FilmStar.'
+                },
+                {
+                    src: 'premios (5).jpeg',
+                    title: 'Metodologia e Certificação Internacional',
+                    caption: 'Salomão Caetano com ferramentas, indumentária e padrões homologados para corte e aplicação de precisão.'
+                },
+                {
+                    src: 'eestrutura2.jpeg',
+                    title: 'Laboratório Técnico e Canopy LED',
+                    caption: 'Ambiente controlado com iluminação técnica de precisão para instalação sem poeira ou imperfeições.'
+                },
+                {
+                    src: 'fachada_nova.jpeg',
+                    title: 'Sede Própria Homologada',
+                    caption: 'Estrutura completa e climatizada preparada para receber veículos de alta performance e colecionadores.'
+                }
+            ]
+        },
+        'trofeus': {
+            tag: 'Campeonato Nacional Oficial',
+            title: 'Troféus & Premiações',
+            desc: 'Reconhecimento comprovado e pódio no campeonato brasileiro oficial de PPF (CAMBAWF 2024), consagrando nossa precisão cirúrgica.',
+            items: [
+                {
+                    src: 'premios.jpeg',
+                    title: 'Vice-Campeão Brasileiro de PPF — CAMBAWF 2024',
+                    caption: 'Salomão Caetano conquistou o 2º lugar nacional oficial na categoria PPF, entre os maiores aplicadores do país.'
+                },
+                {
+                    src: 'premios (2).jpeg',
+                    title: 'Pódio Oficial CAMBAWF 2024',
+                    caption: 'Consagração no pódio com os 3 maiores destaques da aplicação técnica de películas de proteção do Brasil.'
+                },
+                {
+                    src: 'premios (4).jpeg',
+                    title: 'Cerimônia Oficial no Palco Principal',
+                    caption: 'Momento da entrega da premiação perante fabricantes mundiais e referências do setor automotivo.'
+                },
+                {
+                    src: 'premios (3).jpeg',
+                    title: 'Competição ao Vivo sob Avaliação dos Juízes',
+                    caption: 'Aplicação prática milimétrica sob pressão de tempo e critérios rigorosos de acabamento em bordas.'
+                }
+            ]
+        },
+        'treinamentos': {
+            tag: 'Brasil & Exterior',
+            title: 'Treinamentos & Workshops',
+            desc: 'Formação presencial prática e individualizada em PPF e películas térmicas ministrada por especialistas premiados em diversas capitais.',
+            items: [
+                {
+                    src: 'serviços.jpeg',
+                    title: 'Treinamento Prático de PPF na Arena',
+                    caption: 'Ensino de técnicas avançadas de moldagem sem estiramento, cantos ocultos e corte computadorizado.'
+                },
+                {
+                    src: 'serviços1.jpeg',
+                    title: 'Workshop Técnico em Estúdio',
+                    caption: 'Capacitação prática com acompanhamento individual de cada etapa de instalação e acabamento.'
+                },
+                {
+                    src: 'serviços2.jpeg',
+                    title: 'Aperfeiçoamento Contínuo e Aplicação Real',
+                    caption: 'Treinamentos em grupo ou VIP em veículos reais para profissionais iniciantes ou avançados.'
+                },
+                {
+                    src: 'estrutura.jpeg',
+                    title: 'Metodologia Internacional',
+                    caption: 'Histórico com turmas formadas em Teresina, Maceió, Lisboa, Florianópolis, Balneário Camboriú, Prudentópolis e Indaiatuba.'
+                }
+            ]
+        }
+    };
+
+    function openAlbum(key) {
+        if (!albumModal || !albumData[key]) return;
+        const data = albumData[key];
+
+        if (albumTag) albumTag.textContent = data.tag;
+        if (albumTitle) albumTitle.textContent = data.title;
+        if (albumDesc) albumDesc.textContent = data.desc;
+
+        if (albumGallery) {
+            albumGallery.innerHTML = '';
+            data.items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'album-modal-item';
+                card.innerHTML = `
+                    <div class="album-modal-item-media">
+                        <img src="${item.src}" alt="${item.title}" loading="lazy">
+                        <span class="media-zoom-hint" style="opacity: 1; transform: scale(1);"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </div>
+                    <div class="album-modal-item-caption">
+                        <strong>${item.title}</strong>
+                        <span>${item.caption}</span>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    openLightbox(item.src, `${item.title} — ${item.caption}`);
+                });
+                albumGallery.appendChild(card);
+            });
+        }
+
+        albumModal.classList.add('active');
+        albumModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAlbum() {
+        if (!albumModal) return;
+        albumModal.classList.remove('active');
+        albumModal.setAttribute('aria-hidden', 'true');
+        if (!lightboxModal || !lightboxModal.classList.contains('active')) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    if (albumClose) albumClose.addEventListener('click', closeAlbum);
+    if (albumBackdrop) albumBackdrop.addEventListener('click', closeAlbum);
+
+    document.querySelectorAll('.btn-album-view').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const albumKey = btn.getAttribute('data-album');
+            if (albumKey) openAlbum(albumKey);
+        });
+    });
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && albumModal && albumModal.classList.contains('active') && (!lightboxModal || !lightboxModal.classList.contains('active'))) {
+            closeAlbum();
+        }
+    });
+
     document.querySelectorAll('.lightbox-trigger').forEach(trigger => {
         trigger.addEventListener('click', () => {
             const fullSrc = trigger.getAttribute('data-full') || trigger.querySelector('img, video')?.getAttribute('src');

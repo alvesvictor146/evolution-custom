@@ -56,18 +56,16 @@ button { cursor:pointer; font-family:var(--font); }
 }
 
 .logo-img {
-    height: 95px;
+    height: 72px;
     width: auto;
     object-fit: contain;
     transition: var(--transition);
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
-    filter: drop-shadow(0 2px 10px rgba(0,0,0,0.85));
+    filter: drop-shadow(0 2px 10px rgba(0,0,0,0.6));
 }
 
 .logo:hover .logo-img {
-    transform: scale(1.04);
-    filter: drop-shadow(0 0 18px rgba(106, 255, 46, 0.5));
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 16px rgba(106, 255, 46, 0.4));
 }
 
 /* ════════════════════════════════════════
@@ -95,7 +93,7 @@ button { cursor:pointer; font-family:var(--font); }
 }
 
 #navbar.scrolled .logo-img {
-    height: 75px;
+    height: 58px;
 }
 
 .nav-container {
@@ -1103,6 +1101,9 @@ button { cursor:pointer; font-family:var(--font); }
 /* ════════════════════════════════════════
    AWARDS
    ════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   CERTIFICADOS, TROFÉUS E TREINAMENTOS (ÁLBUNS)
+   ════════════════════════════════════════ */
 .awards-section {
     padding: 130px 0;
     position: relative;
@@ -1118,17 +1119,17 @@ button { cursor:pointer; font-family:var(--font); }
     box-shadow: 0 0 20px var(--green-glow);
 }
 
-.awards-grid {
+.albums-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 28px;
 }
 
-.award-card {
+.album-card {
     background: var(--black-card);
     border: 1px solid var(--black-border);
     border-radius: var(--radius-lg);
-    padding: 20px;
+    padding: 32px 26px;
     text-align: left;
     transition: var(--transition);
     position: relative;
@@ -1137,7 +1138,7 @@ button { cursor:pointer; font-family:var(--font); }
     flex-direction: column;
 }
 
-.award-card::after {
+.album-card::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -1147,104 +1148,299 @@ button { cursor:pointer; font-family:var(--font); }
     pointer-events: none;
 }
 
-.award-card:hover {
+.album-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(106,255,46,0.3);
+    border-color: rgba(106,255,46,0.35);
     box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 30px var(--green-dim);
 }
 
-.award-card:hover::after { opacity: 1; }
+.album-card:hover::after { opacity: 1; }
 
-.award-card--featured {
+.album-card--featured {
     border-color: rgba(106,255,46,0.25);
     background: linear-gradient(135deg, #141414, #0b180b);
 }
 
-.award-img-wrap {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    margin-bottom: 18px;
-    background: #000;
-    position: relative;
-    cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+.album-cover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
 }
 
-.award-img-wrap img {
+.album-icon-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius);
+    background: var(--green-dim);
+    border: 1px solid rgba(106,255,46,0.3);
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 15px var(--green-dim);
+    transition: var(--transition);
+}
+
+.album-card:hover .album-icon-badge {
+    transform: scale(1.08);
+    background: rgba(106,255,46,0.25);
+    box-shadow: 0 0 25px var(--green-glow);
+}
+
+.album-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    background: rgba(106,255,46,0.08);
+    border: 1px solid rgba(106,255,46,0.25);
+    padding: 4px 12px;
+    border-radius: 100px;
+}
+
+.album-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.album-desc {
+    color: var(--gray-light);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 22px;
+    min-height: 4.2em;
+}
+
+.album-photos-preview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.album-thumb {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: #000;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.album-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 20%;
-    display: block;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.4s ease;
 }
 
-.award-card:hover .award-img-wrap img {
+.album-thumb:hover img {
+    transform: scale(1.08);
+}
+
+.album-thumb-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 6px 8px;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 70%, transparent 100%);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.25;
+    text-align: center;
+}
+
+.album-footer {
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.btn-album-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: rgba(106, 255, 46, 0.08);
+    border: 1px solid rgba(106, 255, 46, 0.3);
+    color: var(--green);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.86rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btn-album-view:hover {
+    background: var(--green);
+    color: var(--black);
+    border-color: var(--green);
+    box-shadow: 0 0 20px var(--green-glow);
+    transform: translateY(-2px);
+}
+
+/* ── MODAL DO ÁLBUM ── */
+.album-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 24px;
+}
+
+.album-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.album-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(16px);
+}
+
+.album-modal-dialog {
+    position: relative;
+    max-width: 960px;
+    width: 100%;
+    max-height: 90vh;
+    background: var(--black-card);
+    border: 1px solid rgba(106, 255, 46, 0.35);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 40px var(--green-dim);
+    padding: 36px 32px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    animation: lightboxZoom 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.album-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.85);
+    border: 1px solid rgba(106, 255, 46, 0.4);
+    color: var(--white);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.album-modal-close:hover {
+    background: var(--green);
+    color: #000;
+    box-shadow: 0 0 20px var(--green-glow);
+    transform: rotate(90deg);
+}
+
+.album-modal-header {
+    margin-bottom: 24px;
+    padding-right: 40px;
+}
+
+.album-modal-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    display: inline-block;
+    margin-bottom: 6px;
+}
+
+.album-modal-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.album-modal-desc {
+    color: var(--gray-light);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.album-modal-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.album-modal-item {
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid var(--black-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.album-modal-item:hover {
+    border-color: rgba(106, 255, 46, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+.album-modal-item-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #000;
+}
+
+.album-modal-item-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.album-modal-item:hover .album-modal-item-media img {
     transform: scale(1.06);
 }
 
-.award-img-badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(10, 10, 10, 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(106, 255, 46, 0.4);
+.album-modal-item-caption {
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: #e2e8f0;
+    line-height: 1.45;
+}
+
+.album-modal-item-caption strong {
+    display: block;
     color: var(--green);
-    font-size: 0.68rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 100px;
-    letter-spacing: 0.5px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-    z-index: 2;
-}
-
-.award-year {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--green);
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.award-card h4 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 10px;
-    line-height: 1.35;
-}
-
-.award-card p {
-    color: var(--gray-light);
     font-size: 0.85rem;
-    line-height: 1.6;
-    margin-bottom: 16px;
-    flex: 1;
-}
-
-.award-badge {
-    display: inline-flex;
-    align-self: flex-start;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: var(--green);
-    background: var(--green-dim);
-    border: 1px solid rgba(106,255,46,0.3);
-    padding: 4px 12px;
-    border-radius: 100px;
+    margin-bottom: 2px;
 }
 
 /* ════════════════════════════════════════
@@ -1653,7 +1849,7 @@ footer {
 }
 
 .footer-logo-img {
-    height: 95px;
+    height: 80px;
     width: auto;
     object-fit: contain;
     filter: drop-shadow(0 2px 10px rgba(0,0,0,0.6));
@@ -1781,7 +1977,7 @@ footer {
    ════════════════════════════════════════ */
 @media (max-width: 1100px) {
     .services-grid { grid-template-columns: repeat(2, 1fr); }
-    .awards-grid   { grid-template-columns: repeat(2, 1fr); }
+    .albums-grid   { grid-template-columns: repeat(2, 1fr); }
     .reviews-grid  { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -1899,8 +2095,10 @@ footer {
     .nav-links a { font-size: 1rem; }
 
     .services-grid { grid-template-columns: 1fr; }
-    .awards-grid   { grid-template-columns: 1fr; }
+    .albums-grid   { grid-template-columns: 1fr; }
     .reviews-grid  { grid-template-columns: 1fr; }
+    .album-modal-gallery { grid-template-columns: 1fr; }
+    .album-modal-dialog { padding: 24px 18px; }
 
     .hero-content h1 { font-size: 2.4rem; }
     .svc-btn { min-width: 120px; padding: 8px 10px; }
@@ -2007,52 +2205,15 @@ footer {
     border-top: 1px solid var(--black-border);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-start;
     flex: 1;
 }
 
-.story-snippet {
+.story-text {
     font-size: 0.88rem;
-    color: #c4c4c4;
-    line-height: 1.6;
+    color: #d1d5db;
+    line-height: 1.65;
     margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.btn-read-story {
-    background: transparent;
-    border: none;
-    color: var(--green);
-    font-size: 0.84rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0;
-    transition: var(--transition);
-    width: fit-content;
-    font-family: inherit;
-    letter-spacing: 0.3px;
-}
-
-.btn-read-story:hover {
-    color: var(--white);
-    transform: translateX(4px);
-}
-
-.btn-read-story i {
-    font-size: 0.78rem;
-    transition: transform 0.2s ease;
-}
-
-.btn-read-story:hover i {
-    transform: translateX(3px);
 }
 
 .carousel-nav-btn.prev {
@@ -2147,94 +2308,102 @@ footer {
    SEÇÃO SOBRE NÓS & ESTRUTURA
    ════════════════════════════════════════ */
 .about-section {
-    padding: 110px 0 90px;
+    padding: 100px 0 80px;
     position: relative;
     background: linear-gradient(180deg, var(--black) 0%, #0e0e0e 50%, var(--black) 100%);
     border-bottom: 1px solid var(--black-border);
 }
 
+.about-section .section-header {
+    margin-bottom: 36px;
+}
+
 .about-grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 48px;
-    align-items: center;
-    margin-top: 40px;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: stretch;
+    margin-top: 0;
 }
 
 .about-text-content {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    justify-content: space-between;
+    gap: 22px;
 }
 
 .about-lead {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     color: var(--white);
-    line-height: 1.7;
+    line-height: 1.85;
     font-weight: 500;
 }
 
 .about-p {
-    font-size: 0.98rem;
-    color: var(--gray-light);
-    line-height: 1.75;
+    font-size: 1.04rem;
+    color: #d1d5db;
+    line-height: 1.85;
 }
 
 .about-highlights-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 .about-highlight-card {
     background: var(--black-card);
     border: 1px solid var(--black-border);
     border-radius: var(--radius);
-    padding: 16px 18px;
+    padding: 20px 22px;
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: 14px;
     transition: var(--transition);
 }
 
 .about-highlight-card:hover {
     border-color: rgba(106, 255, 46, 0.4);
-    box-shadow: 0 4px 20px rgba(106, 255, 46, 0.1);
+    box-shadow: 0 8px 25px rgba(106, 255, 46, 0.12);
     transform: translateY(-2px);
 }
 
 .about-highlight-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
     background: var(--green-dim);
     color: var(--green);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
+    font-size: 1.15rem;
     flex-shrink: 0;
+    box-shadow: 0 0 14px var(--green-dim);
 }
 
 .about-highlight-info strong {
     display: block;
-    font-size: 0.92rem;
+    font-size: 0.98rem;
     color: var(--white);
-    margin-bottom: 3px;
+    margin-bottom: 4px;
+    font-weight: 700;
 }
 
 .about-highlight-info span {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.86rem;
     color: var(--gray-light);
-    line-height: 1.4;
+    line-height: 1.5;
 }
 
 .about-media-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
+    justify-content: space-between;
 }
 
 .about-main-card {
@@ -2243,8 +2412,9 @@ footer {
     overflow: hidden;
     border: 1px solid var(--black-border);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9.5;
     cursor: pointer;
+    flex: 1;
 }
 
 .about-main-card img {
@@ -2260,14 +2430,14 @@ footer {
 
 .about-badge-overlay {
     position: absolute;
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
-    background: rgba(10, 10, 10, 0.85);
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    background: rgba(10, 10, 10, 0.88);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(106, 255, 46, 0.35);
     border-radius: var(--radius);
-    padding: 12px 18px;
+    padding: 10px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -2275,12 +2445,12 @@ footer {
 
 .about-badge-text strong {
     display: block;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--white);
 }
 
 .about-badge-text span {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     color: var(--green);
 }
 
