@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
        MOBILE MENU
        ═══════════════════════════════════ */
     const menuToggle = document.getElementById('menuToggle');
-    const navLinks   = document.getElementById('navLinks');
+    const navLinks = document.getElementById('navLinks');
 
     menuToggle.addEventListener('click', () => {
         menuToggle.classList.toggle('active');
@@ -47,10 +47,10 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ═══════════════════════════════════
        LED CANOPY GENERATOR
        ═══════════════════════════════════ */
-    const ledGrid   = document.getElementById('ledGrid');
-    const ROWS      = 4;
-    const COLS      = 12;
-    const TOTAL     = ROWS * COLS;
+    const ledGrid = document.getElementById('ledGrid');
+    const ROWS = 4;
+    const COLS = 12;
+    const TOTAL = ROWS * COLS;
 
     for (let i = 0; i < TOTAL; i++) {
         const dot = document.createElement('div');
@@ -67,42 +67,42 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ═══════════════════════════════════
        HERO SERVICE CONTROLLER
        ═══════════════════════════════════ */
-    const heroSection  = document.getElementById('home');
+    const heroSection = document.getElementById('home');
     const laserScanner = document.getElementById('laserScanner');
 
     // Hero text elements
-    const heroEyebrow     = document.getElementById('heroEyebrow');
-    const heroTitle       = document.getElementById('heroTitle');
+    const heroEyebrow = document.getElementById('heroEyebrow');
+    const heroTitle = document.getElementById('heroTitle');
     const heroTitleAccent = document.getElementById('heroTitleAccent');
-    const heroSubtitle    = document.getElementById('heroSubtitle');
+    const heroSubtitle = document.getElementById('heroSubtitle');
 
     // Service data map
     const serviceData = {
         'ppf': {
             eyebrowIcon: 'fa-shield-halved',
-            eyebrow:     'Proteção PPF',
-            titleLine1:  'Proteja seu patrimônio',
-            accent:      'contra pedras,',
-            titleLine3:  'riscos e sol.',
-            subtitle:    'Self Healing, hidrofóbico, brilho extremo.',
-            slideId:     'slide-ppf',
-            scanColor:   '#6aff2e',
-            scanRgb:     '106, 255, 46',
+            eyebrow: 'Proteção PPF',
+            titleLine1: 'Proteja seu patrimônio',
+            accent: 'contra pedras,',
+            titleLine3: 'riscos e sol.',
+            subtitle: 'Self Healing, hidrofóbico, brilho extremo.',
+            slideId: 'slide-ppf',
+            scanColor: '#6aff2e',
+            scanRgb: '106, 255, 46',
         },
         'peliculas': {
             eyebrowIcon: 'fa-sun',
-            eyebrow:     'Películas Nano-Cerâmicas',
-            titleLine1:  'Proteção Térmica,',
-            accent:      'Visibilidade',
-            titleLine3:  'e Privacidade.',
-            subtitle:    'Corte computadorizado, Cuidado nos detalhes',
-            slideId:     'slide-peliculas',
-            scanColor:   '#00d2ff',
-            scanRgb:     '0, 210, 255',
+            eyebrow: 'Películas Nano-Cerâmicas',
+            titleLine1: 'Proteção Térmica,',
+            accent: 'Visibilidade',
+            titleLine3: 'e Privacidade.',
+            subtitle: 'Corte computadorizado, Cuidado nos detalhes',
+            slideId: 'slide-peliculas',
+            scanColor: '#00d2ff',
+            scanRgb: '0, 210, 255',
         },
     };
 
-    let currentService  = 'ppf';
+    let currentService = 'ppf';
     let isTransitioning = false;
 
     function switchService(key) {
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const vid = nextSlide.querySelector('video');
                 if (vid) {
                     vid.currentTime = 0;
-                    vid.play().catch(() => {});
+                    vid.play().catch(() => { });
                 }
             }
         }, 80);
@@ -241,13 +241,13 @@ document.addEventListener('DOMContentLoaded', () => {
        ═══════════════════════════════════ */
     const galleryCarousel = document.getElementById('galleryCarousel');
     if (galleryCarousel) {
-        const track       = document.getElementById('carouselTrack');
-        const prevBtn     = document.getElementById('carouselPrev');
-        const nextBtn     = document.getElementById('carouselNext');
-        const dotsBox     = document.getElementById('carouselDots');
-        const slides      = track ? track.querySelectorAll('.carousel-slide') : [];
+        const track = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+        const dotsBox = document.getElementById('carouselDots');
+        const slides = track ? track.querySelectorAll('.carousel-slide') : [];
         const totalSlides = slides.length;
-        let currentIndex  = 0;
+        let currentIndex = 0;
 
         function getVisibleCount() {
             if (window.innerWidth <= 768) return 1;
@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!vid) return;
                 const isVisible = idx >= currentIndex && idx < currentIndex + visibleCount;
                 if (isVisible) {
-                    vid.play().catch(() => {});
+                    vid.play().catch(() => { });
                 } else {
                     vid.pause();
                 }
@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Suporte a swipe no celular
         let touchStartX = 0;
-        let touchEndX   = 0;
+        let touchEndX = 0;
 
         if (track) {
             track.addEventListener('touchstart', (e) => {
@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
        WHATSAPP FLOAT HIDE ON FOOTER
        ═══════════════════════════════════ */
     const wppFloat = document.getElementById('whatsapp-float');
-    const footer   = document.querySelector('footer');
+    const footer = document.querySelector('footer');
 
     const footerObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -423,12 +423,12 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ═══════════════════════════════════
        CUSTOM CURSOR GREEN HIGHLIGHT LOGIC
        ═══════════════════════════════════ */
-    const cursorDot  = document.getElementById('cursorDot');
+    const cursorDot = document.getElementById('cursorDot');
     const cursorGlow = document.getElementById('cursorGlow');
 
     if (cursorDot && cursorGlow && window.matchMedia('(pointer: fine)').matches) {
         let mouseX = -100, mouseY = -100;
-        let glowX  = -100, glowY  = -100;
+        let glowX = -100, glowY = -100;
 
         window.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
@@ -453,11 +453,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Hide cursor when pointer leaves window
         document.addEventListener('mouseleave', () => {
-            cursorDot.style.opacity  = '0';
+            cursorDot.style.opacity = '0';
             cursorGlow.style.opacity = '0';
         });
         document.addEventListener('mouseenter', () => {
-            cursorDot.style.opacity  = '1';
+            cursorDot.style.opacity = '1';
             cursorGlow.style.opacity = '1';
         });
     }
@@ -465,12 +465,12 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ═══════════════════════════════════
        LIGHTBOX CONTROLLER
        ═══════════════════════════════════ */
-    const lightboxModal    = document.getElementById('lightboxModal');
+    const lightboxModal = document.getElementById('lightboxModal');
     const lightboxBackdrop = document.getElementById('lightboxBackdrop');
-    const lightboxClose    = document.getElementById('lightboxClose');
-    const lightboxImg      = document.getElementById('lightboxImg');
-    const lightboxVideo    = document.getElementById('lightboxVideo');
-    const lightboxCaption  = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxVideo = document.getElementById('lightboxVideo');
+    const lightboxCaption = document.getElementById('lightboxCaption');
 
     function openLightbox(src, caption) {
         if (!lightboxModal) return;
@@ -481,7 +481,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (lightboxVideo) {
                 lightboxVideo.style.display = 'block';
                 lightboxVideo.src = src;
-                lightboxVideo.play().catch(() => {});
+                lightboxVideo.play().catch(() => { });
             }
         } else {
             if (lightboxVideo) {
@@ -533,12 +533,12 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ═══════════════════════════════════
        ALBUMS CONTROLLER (Certificados, Troféus, Treinamentos)
        ═══════════════════════════════════ */
-    const albumModal   = document.getElementById('albumModal');
-    const albumBackdrop= document.getElementById('albumBackdrop');
-    const albumClose   = document.getElementById('albumClose');
-    const albumTag     = document.getElementById('albumModalTag');
-    const albumTitle   = document.getElementById('albumModalTitle');
-    const albumDesc    = document.getElementById('albumModalDesc');
+    const albumModal = document.getElementById('albumModal');
+    const albumBackdrop = document.getElementById('albumBackdrop');
+    const albumClose = document.getElementById('albumClose');
+    const albumTag = document.getElementById('albumModalTag');
+    const albumTitle = document.getElementById('albumModalTitle');
+    const albumDesc = document.getElementById('albumModalDesc');
     const albumGallery = document.getElementById('albumModalGallery');
 
     const albumData = {
@@ -548,46 +548,46 @@ document.addEventListener('DOMContentLoaded', () => {
             desc: 'Estúdio oficial homologado com certificações internacionais e metodologias das fabricantes líderes mundiais em películas e PPF.',
             items: [
                 {
+                    src: 'certificado_xpel.jpg',
+                    title: 'Certificação XPEL',
+                    caption: 'Certificação oficial XPEL para aplicação de películas automotivas e PPF de alta performance.'
+                },
+                {
+                    src: 'certificado_autobahn_filmstar.jpg',
+                    title: 'Convenção Autobahn / FilmStar',
+                    caption: 'Participação na convenção oficial Autobahn e FilmStar Window Film.'
+                },
+                {
+                    src: 'certificado_3m.jpg',
+                    title: 'Aplicador autorizado 3M',
+                    caption: 'Credenciamento oficial como aplicador autorizado da linha 3M.'
+                },
+                {
                     src: 'estrutura (2).jpeg',
                     title: 'Centro Credenciado CARPRO & FilmStar',
                     caption: 'Homologação oficial para aplicação do CARPRO Immortal Instant Self-Healing PPF e películas térmicas FilmStar.'
-                },
-                {
-                    src: 'premios (5).jpeg',
-                    title: 'Metodologia e Certificação Internacional',
-                    caption: 'Salomão Caetano com ferramentas, indumentária e padrões homologados para corte e aplicação de precisão.'
-                },
-                {
-                    src: 'eestrutura2.jpeg',
-                    title: 'Laboratório Técnico e Canopy LED',
-                    caption: 'Ambiente controlado com iluminação técnica de precisão para instalação sem poeira ou imperfeições.'
-                },
-                {
-                    src: 'fachada_nova.jpeg',
-                    title: 'Sede Própria Homologada',
-                    caption: 'Estrutura completa e climatizada preparada para receber veículos de alta performance e colecionadores.'
                 }
             ]
         },
         'trofeus': {
-            tag: 'Campeonato Nacional Oficial',
+            tag: 'Campeonato Oficial',
             title: 'Troféus & Premiações',
-            desc: 'Reconhecimento comprovado e pódio no campeonato brasileiro oficial de PPF (CAMBAWF 2024), consagrando nossa precisão cirúrgica.',
+            desc: 'Reconhecimento comprovado e pódio no campeonato oficial de PPF (CAMBAWF 2024), consagrando nossa precisão cirúrgica.',
             items: [
                 {
+                    src: 'trofeu_sulamericano_2024.jpg',
+                    title: 'Vice Campeão Sul-americano de PPF 2024',
+                    caption: 'Pódio oficial CAMBAWF 2024 — Salomão Caetano conquistou o 2º lugar na categoria PPF.'
+                },
+                {
                     src: 'premios.jpeg',
-                    title: 'Vice-Campeão Brasileiro de PPF — CAMBAWF 2024',
-                    caption: 'Salomão Caetano conquistou o 2º lugar nacional oficial na categoria PPF, entre os maiores aplicadores do país.'
+                    title: 'Troféu Vice-Campeão de PPF — CAMBAWF 2024',
+                    caption: 'Salomão Caetano conquistou o 2º lugar oficial na categoria PPF, entre os maiores aplicadores.'
                 },
                 {
                     src: 'premios (2).jpeg',
                     title: 'Pódio Oficial CAMBAWF 2024',
-                    caption: 'Consagração no pódio com os 3 maiores destaques da aplicação técnica de películas de proteção do Brasil.'
-                },
-                {
-                    src: 'premios (4).jpeg',
-                    title: 'Cerimônia Oficial no Palco Principal',
-                    caption: 'Momento da entrega da premiação perante fabricantes mundiais e referências do setor automotivo.'
+                    caption: 'Consagração no pódio com os 3 maiores destaques da aplicação técnica de películas de proteção.'
                 },
                 {
                     src: 'premios (3).jpeg',
@@ -599,27 +599,58 @@ document.addEventListener('DOMContentLoaded', () => {
         'treinamentos': {
             tag: 'Brasil & Exterior',
             title: 'Treinamentos & Workshops',
-            desc: 'Formação presencial prática e individualizada em PPF e películas térmicas ministrada por especialistas premiados em diversas capitais.',
+            desc: 'Formação presencial prática e individualizada em PPF, películas e detalhamento ministrada e aprimorada com as maiores referências.',
             items: [
                 {
-                    src: 'serviços.jpeg',
-                    title: 'Treinamento Prático de PPF na Arena',
-                    caption: 'Ensino de técnicas avançadas de moldagem sem estiramento, cantos ocultos e corte computadorizado.'
+                    src: 'treinamento_sede_2023.jpg',
+                    title: 'Treinamento de PPF na sede da Evolution (julho/2023)',
+                    caption: 'Turma formada em treinamento presencial prático de PPF na sede da Evolution Custom.'
                 },
                 {
-                    src: 'serviços1.jpeg',
-                    title: 'Workshop Técnico em Estúdio',
-                    caption: 'Capacitação prática com acompanhamento individual de cada etapa de instalação e acabamento.'
+                    src: 'treinamento_maceio_2020.jpg',
+                    title: 'Treinamento PPF para equipe Ceramic Pro em Maceió - AL (dez/2020)',
+                    caption: 'Capacitação prática em aplicação de PPF realizada para a equipe Ceramic Pro em Maceió - AL.'
                 },
                 {
-                    src: 'serviços2.jpeg',
-                    title: 'Aperfeiçoamento Contínuo e Aplicação Real',
-                    caption: 'Treinamentos em grupo ou VIP em veículos reais para profissionais iniciantes ou avançados.'
+                    src: 'treinamento_workshop_2019.jpg',
+                    title: 'Workshop PPF e Películas 2019',
+                    caption: 'Workshop técnico presencial de PPF e películas automotivas realizado em 2019.'
                 },
                 {
-                    src: 'estrutura.jpeg',
-                    title: 'Metodologia Internacional',
-                    caption: 'Histórico com turmas formadas em Teresina, Maceió, Lisboa, Florianópolis, Balneário Camboriú, Prudentópolis e Indaiatuba.'
+                    src: 'treinamento_gyeon.jpg',
+                    title: 'Treinamento de Detailer Gyeon',
+                    caption: 'Formação e aperfeiçoamento técnico em estética e detalhamento automotivo Gyeon.'
+                },
+                {
+                    src: 'treinamento_prudentopolis_w3.jpg',
+                    title: 'Treinamento de PPF em Prudentópolis-PR para a equipe da loja W3',
+                    caption: 'Capacitação presencial em aplicação de PPF ministrada em Prudentópolis-PR para a equipe da W3.'
+                },
+                {
+                    src: 'treinamento_madico_bc.jpg',
+                    title: 'Apresentação de PPF Madico no Speedway Detailer em Balneário Camboriú',
+                    caption: 'Demonstração e apresentação técnica oficial de PPF Madico no Speedway Detailer em Balneário Camboriú - SC.'
+                },
+                {
+                    src: 'treinamento_sede_mar_2023.jpg',
+                    title: 'Treinamento de PPF na sede da Evolution (mar/2023)',
+                    caption: 'Treinamento presencial prático de aplicação de PPF realizado na sede da Evolution Custom em março de 2023.'
+                },
+                {
+                    src: 'treinamento_portugal_espanha.jpg',
+                    title: 'Treinamento de PPF para franqueados da VPelículas Portugal/Espanha',
+                    caption: 'Capacitação internacional presencial em aplicação de PPF ministrada para franqueados da VPelículas em Portugal e Espanha.'
+                },
+                {
+                    src: 'treinamento_teresina_2019.mp4',
+                    poster: 'treinamento_workshop_2019.jpg',
+                    title: 'Workshop PPF e Películas em Teresina - PI (set/2019)',
+                    caption: 'Registro em vídeo do Workshop presencial de PPF e películas automotivas realizado em Teresina - PI.'
+                },
+                {
+                    src: 'treinamento_teresina_2021.jpg',
+                    title: 'Treinamento PPF em Teresina - PI (fev/2021)',
+                    caption: 'Turma formada em treinamento presencial prático de PPF realizado em Teresina - PI em fevereiro de 2021.'
                 }
             ]
         }
@@ -636,12 +667,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (albumGallery) {
             albumGallery.innerHTML = '';
             data.items.forEach(item => {
+                const isVideo = item.src.toLowerCase().endsWith('.mp4') || item.src.toLowerCase().endsWith('.mov');
+                const posterAttr = item.poster ? `poster="${item.poster}"` : '';
+                const mediaHtml = isVideo
+                    ? `<video src="${item.src}" ${posterAttr} muted loop playsinline autoplay preload="auto" style="width:100%;height:100%;object-fit:cover;"></video>`
+                    : `<img src="${item.src}" alt="${item.title}" loading="lazy">`;
+                const hintIcon = isVideo ? 'fa-play' : 'fa-magnifying-glass-plus';
+
                 const card = document.createElement('div');
                 card.className = 'album-modal-item';
                 card.innerHTML = `
                     <div class="album-modal-item-media">
-                        <img src="${item.src}" alt="${item.title}" loading="lazy">
-                        <span class="media-zoom-hint" style="opacity: 1; transform: scale(1);"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        ${mediaHtml}
+                        <span class="media-zoom-hint" style="opacity: 1; transform: scale(1);"><i class="fa-solid ${hintIcon}"></i></span>
                     </div>
                     <div class="album-modal-item-caption">
                         <strong>${item.title}</strong>

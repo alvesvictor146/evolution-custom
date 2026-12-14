@@ -252,7 +252,7 @@ button { cursor:pointer; font-family:var(--font); }
     overflow: hidden;
     display: flex;
     align-items: center;
-    padding: 100px 0 60px;
+    padding: 100px 0 115px;
 }
 
 .hero-bg {
@@ -441,6 +441,27 @@ button { cursor:pointer; font-family:var(--font); }
     z-index: 1;
     filter: brightness(0.92) contrast(1.02);
     transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.hero-slide-img--cover {
+    left: 50%;
+    right: auto;
+    top: 50%;
+    transform: translate(-65%, -48%);
+    width: auto;
+    max-width: 100%;
+    height: 86%;
+    object-fit: contain;
+    object-position: center;
+    padding: 0;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, black 22%, black 72%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, black 22%, black 72%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+    mask-composite: intersect;
 }
 
 .hero-service-slide.active .hero-slide-img {
@@ -1983,22 +2004,23 @@ footer {
 
 @media (max-width: 992px) {
     .hero-section {
-        flex-direction: column;
+        flex-direction: row;
         justify-content: flex-start;
         align-items: center;
-        padding-top: 100px;
-        min-height: 100vh;
+        padding: 96px 0 110px;
+        min-height: 76vh;
     }
 
     .hero-content {
-        padding: 0 32px 40px;
-        max-width: 100%;
-        text-align: center;
+        padding: 0 16px 0 28px;
+        max-width: 58%;
+        text-align: left;
         margin-top: 0;
+        z-index: 5;
     }
 
     .hero-cta {
-        justify-content: center;
+        justify-content: flex-start;
     }
 
     .color-selector {
@@ -2030,20 +2052,47 @@ footer {
     }
 
     .hero-media-wrap {
-        width: 100%;
-        height: 55vh;
-        position: relative;
-        top: auto;
-        right: auto;
+        width: 65%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        right: 0;
+        justify-content: flex-end;
+    }
+
+    .hero-media-vignette {
+        background:
+            linear-gradient(to right, #050505 0%, rgba(5,5,5,0.88) 18%, rgba(5,5,5,0.28) 48%, transparent 75%),
+            linear-gradient(to top, #050505 0%, transparent 18%),
+            linear-gradient(to bottom, #050505 0%, transparent 14%);
+    }
+
+    .hero-slide-img,
+    .hero-slide-video {
+        object-position: center right;
+        padding: 20px 16px 20px 10px;
+    }
+
+    #slide-ppf .hero-slide-img {
+        object-fit: cover;
+        object-position: 62% center;
+        padding: 0;
+    }
+
+    #slide-peliculas .hero-slide-img {
+        object-fit: cover;
+        object-position: 56% center;
+        padding: 0;
     }
 
     .hero-service-selector {
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: 16px;
-        width: 92%;
-        max-width: 560px;
-        justify-content: center;
+        left: 28px;
+        right: auto;
+        transform: none;
+        bottom: 24px;
+        width: auto;
+        max-width: 540px;
+        justify-content: flex-start;
     }
 
     .svc-btn {
@@ -2079,7 +2128,7 @@ footer {
     .nav-links {
         position: fixed;
         top: 0; right: -100%;
-        width: 75%;
+        width: 100%;
         height: 100vh;
         background: rgba(10,10,10,0.98);
         backdrop-filter: blur(20px);
@@ -2087,12 +2136,12 @@ footer {
         justify-content: center;
         gap: 32px;
         transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
-        border-left: 1px solid var(--black-border);
+        border-left: none;
         z-index: 1050;
     }
 
     .nav-links.open { right: 0; }
-    .nav-links a { font-size: 1rem; }
+    .nav-links a { font-size: 1.05rem; }
 
     .services-grid { grid-template-columns: 1fr; }
     .albums-grid   { grid-template-columns: 1fr; }
@@ -2100,16 +2149,59 @@ footer {
     .album-modal-gallery { grid-template-columns: 1fr; }
     .album-modal-dialog { padding: 24px 18px; }
 
-    .hero-content h1 { font-size: 2.4rem; }
-    .svc-btn { min-width: 120px; padding: 8px 10px; }
-    .svc-label { font-size: 0.72rem; }
+    .hero-section {
+        min-height: 500px;
+        padding: 90px 0 96px;
+    }
+    .hero-content {
+        max-width: 62%;
+        padding: 0 10px 0 18px;
+    }
+    .hero-service-eyebrow {
+        font-size: 0.65rem;
+        padding: 5px 12px;
+        margin-bottom: 12px;
+        letter-spacing: 1.5px;
+    }
+    .hero-content h1 {
+        font-size: 1.75rem;
+        line-height: 1.08;
+        margin-bottom: 12px;
+    }
+    .hero-content p {
+        font-size: 0.72rem;
+        line-height: 1.4;
+        margin-bottom: 0;
+        letter-spacing: 1px;
+    }
+    .hero-media-wrap {
+        width: 66%;
+    }
+    .hero-service-selector {
+        left: 16px;
+        right: 72px;
+        transform: none;
+        bottom: 16px;
+        gap: 8px;
+    }
+    .svc-btn { min-width: 0; flex: 1; padding: 8px 10px; justify-content: center; }
+    .svc-label { font-size: 0.7rem; }
     .svc-sublabel { display: none; }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        bottom: 16px;
+        right: 16px;
+    }
 
     .social-links { justify-content: center; }
 }
 
 @media (max-width: 480px) {
-    .hero-content h1 { font-size: 2rem; }
+    .hero-content { max-width: 64%; padding: 0 8px 0 16px; }
+    .hero-content h1 { font-size: 1.55rem; }
     .btn-primary, .btn-ghost { padding: 12px 20px; font-size: 0.8rem; }
     .container { padding: 0 16px; }
     .logo-img { height: 58px; }
@@ -2266,16 +2358,37 @@ footer {
 
 @media (max-width: 768px) {
     .videos-section .carousel-wrapper {
-        padding: 0 24px;
+        padding: 0 16px;
     }
     .carousel-slide {
         flex: 0 0 100%;
     }
+    .carousel-nav-btn {
+        width: 38px;
+        height: 38px;
+        top: 125px;
+        transform: translateY(-50%);
+    }
+    .carousel-nav-btn:hover {
+        transform: translateY(-50%) scale(1.06);
+    }
     .carousel-nav-btn.prev {
-        left: 4px;
+        left: 8px;
     }
     .carousel-nav-btn.next {
-        right: 4px;
+        right: 8px;
+    }
+    .carousel-dots {
+        gap: 6px;
+        margin-top: 20px;
+        max-width: 100%;
+    }
+    .carousel-dot {
+        width: 7px;
+        height: 7px;
+    }
+    .carousel-dot.active {
+        width: 18px;
     }
 }
 
