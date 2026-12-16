@@ -1245,6 +1245,22 @@ button { cursor:pointer; font-family:var(--font); }
     margin-bottom: 24px;
 }
 
+.album-photos-preview--single {
+    grid-template-columns: 1fr;
+}
+
+.album-photos-preview--single .album-thumb {
+    aspect-ratio: 16 / 9;
+}
+
+.img-focus-top {
+    object-position: center 20%;
+}
+
+.img-focus-podium {
+    object-position: center 26%;
+}
+
 .album-thumb {
     position: relative;
     border-radius: var(--radius);

@@ -550,7 +550,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 {
                     src: 'certificado_xpel.jpg',
                     title: 'Certificação XPEL',
-                    caption: 'Certificação oficial XPEL para aplicação de películas automotivas e PPF de alta performance.'
+                    caption: 'Certificação oficial XPEL para aplicação de películas automotivas e PPF de alta performance.',
+                    position: 'center 20%'
                 },
                 {
                     src: 'certificado_autobahn_filmstar.jpg',
@@ -563,9 +564,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     caption: 'Credenciamento oficial como aplicador autorizado da linha 3M.'
                 },
                 {
-                    src: 'estrutura (2).jpeg',
-                    title: 'Centro Credenciado CARPRO & FilmStar',
-                    caption: 'Homologação oficial para aplicação do CARPRO Immortal Instant Self-Healing PPF e películas térmicas FilmStar.'
+                    src: 'treinamento_gyeon.jpg',
+                    title: 'Treinamento de Detailer Gyeon',
+                    caption: 'Certificação e aperfeiçoamento técnico em estética e detalhamento automotivo Gyeon.'
                 }
             ]
         },
@@ -577,22 +578,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 {
                     src: 'trofeu_sulamericano_2024.jpg',
                     title: 'Vice Campeão Sul-americano de PPF 2024',
-                    caption: 'Pódio oficial CAMBAWF 2024 — Salomão Caetano conquistou o 2º lugar na categoria PPF.'
-                },
-                {
-                    src: 'premios.jpeg',
-                    title: 'Troféu Vice-Campeão de PPF — CAMBAWF 2024',
-                    caption: 'Salomão Caetano conquistou o 2º lugar oficial na categoria PPF, entre os maiores aplicadores.'
-                },
-                {
-                    src: 'premios (2).jpeg',
-                    title: 'Pódio Oficial CAMBAWF 2024',
-                    caption: 'Consagração no pódio com os 3 maiores destaques da aplicação técnica de películas de proteção.'
-                },
-                {
-                    src: 'premios (3).jpeg',
-                    title: 'Competição ao Vivo sob Avaliação dos Juízes',
-                    caption: 'Aplicação prática milimétrica sob pressão de tempo e critérios rigorosos de acabamento em bordas.'
+                    caption: 'Pódio oficial CAMBAWF 2024 — Salomão Junior conquistou o 2º lugar na categoria PPF.',
+                    position: 'center 26%'
                 }
             ]
         },
@@ -615,11 +602,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     src: 'treinamento_workshop_2019.jpg',
                     title: 'Workshop PPF e Películas 2019',
                     caption: 'Workshop técnico presencial de PPF e películas automotivas realizado em 2019.'
-                },
-                {
-                    src: 'treinamento_gyeon.jpg',
-                    title: 'Treinamento de Detailer Gyeon',
-                    caption: 'Formação e aperfeiçoamento técnico em estética e detalhamento automotivo Gyeon.'
                 },
                 {
                     src: 'treinamento_prudentopolis_w3.jpg',
@@ -669,9 +651,10 @@ document.addEventListener('DOMContentLoaded', () => {
             data.items.forEach(item => {
                 const isVideo = item.src.toLowerCase().endsWith('.mp4') || item.src.toLowerCase().endsWith('.mov');
                 const posterAttr = item.poster ? `poster="${item.poster}"` : '';
+                const posStyle = item.position ? ` style="object-position: ${item.position};"` : '';
                 const mediaHtml = isVideo
                     ? `<video src="${item.src}" ${posterAttr} muted loop playsinline autoplay preload="auto" style="width:100%;height:100%;object-fit:cover;"></video>`
-                    : `<img src="${item.src}" alt="${item.title}" loading="lazy">`;
+                    : `<img src="${item.src}" alt="${item.title}" loading="lazy"${posStyle}>`;
                 const hintIcon = isVideo ? 'fa-play' : 'fa-magnifying-glass-plus';
 
                 const card = document.createElement('div');
