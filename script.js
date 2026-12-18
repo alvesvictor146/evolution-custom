@@ -573,7 +573,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'trofeus': {
             tag: 'Campeonato Oficial',
             title: 'Troféus & Premiações',
-            desc: 'Reconhecimento comprovado e pódio no campeonato oficial de PPF (CAMBAWF 2024), consagrando nossa precisão cirúrgica.',
+            desc: 'Reconhecimento comprovado e pódio no campeonato oficial de PPF (CAMBAWF 2024).',
             items: [
                 {
                     src: 'trofeu_sulamericano_2024.jpg',
